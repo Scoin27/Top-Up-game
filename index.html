@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LevelUp Store - Top Up ML, FF & Roblox via QRIS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0b0f19;
+            color: #f3f4f6;
+        }
+        .glass {
+            background: rgba(17, 24, 39, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .item-selected {
+            border-color: #3b82f6 !important;
+            background-color: rgba(59, 130, 246, 0.15) !important;
+            box-shadow: 0 0 0 1px #3b82f6;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="glass sticky top-0 z-40 border-b border-gray-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="showHome()">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center font-extrabold text-white text-lg shadow-lg shadow-blue-500/20">
+                    L
+                </div>
+                <span class="font-bold text-xl tracking-tight text-white">LevelUp <span class="text-blue-400">Store</span></span>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="openTrackModal()" class="text-sm font-medium text-gray-300 hover:text-white px-3 py-2 rounded-lg hover:bg-gray-800 transition">
+                    Cek Transaksi
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Hero Banner -->
+        <div class="relative rounded-2xl overflow-hidden bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 border border-blue-500/20 p-6 sm:p-10 mb-10 shadow-2xl">
+            <div class="relative z-10 max-w-2xl">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-400/30 mb-4">
+                    <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                    Pembayaran Instan Khusus QRIS
+                </span>
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
+                    Top Up Game Favoritmu Cepat &amp; Aman
+                </h1>
+                <p class="text-gray-300 text-sm sm:text-base mb-6">
+                    Melayani pengisian Diamond <strong>Mobile Legends</strong>, <strong>Free Fire</strong>, dan Robux <strong>Roblox</strong>. Scan QRIS, bayar, dan item langsung masuk!
+                </p>
+                <div class="flex flex-wrap gap-3 text-xs font-medium text-gray-200">
+                    <span class="bg-white/10 px-3 py-1.5 rounded-lg">⚡ Proses Detik-an</span>
+                    <span class="bg-white/10 px-3 py-1.5 rounded-lg">📱 All E-Wallet &amp; M-Banking (QRIS)</span>
+                    <span class="bg-white/10 px-3 py-1.5 rounded-lg">🛡️ Aman &amp; Legal</span>
+                </div>
+            </div>
+            <div class="absolute right-0 bottom-0 opacity-10 pointer-events-none select-none text-9xl font-black tracking-tighter translate-x-6 translate-y-6">
+                QRIS
+            </div>
+        </div>
+
+        <!-- Game Catalog Section -->
+        <div id="catalog-section">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                    <span class="w-1.5 h-6 bg-blue-500 rounded-full"></span>
+                    Pilih Game
+                </h2>
+                <span class="text-xs text-gray-400">3 Game Tersedia</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6" id="game-grid">
+                <!-- Cards injected via JS -->
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800 bg-gray-950/60 mt-16 py-6 text-center text-sm text-gray-400">
+        <div class="max-w-6xl mx-auto px-4">
+            <p class="font-semibold text-gray-300 mb-1">LevelUp Store</p>
+            <p class="text-xs text-gray-500">Halaman demo antarmuka Top Up Game (Mobile Legends, Free Fire, Roblox) • Pembayaran eksklusif QRIS.</p>
+        </div>
+    </footer>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="glass bg-gray-900 rounded-2xl max-w-2xl w-full border border-gray-700 shadow-2xl overflow-hidden my-auto">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-800 bg-gray-900/90">
+                <div class="flex items-center gap-3">
+                    <div id="modal-game-icon" class="w-10 h-10 rounded-xl flex items-center justify-center text-xl font-bold"></div>
+                    <div>
+                        <h3 id="modal-game-title" class="font-bold text-lg text-white leading-tight">Nama Game</h3>
+                        <p id="modal-game-sub" class="text-xs text-gray-400">Proses Otomatis • QRIS</p>
+                    </div>
+                </div>
+                <button onclick="closeCheckoutModal()" class="text-gray-400 hover:text-white p-2 rounded-lg hover:bg-gray-800 transition">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Modal Body (Form Step) -->
+            <div id="checkout-form-step" class="p-6 space-y-6 max-h-[75vh] overflow-y-auto">
+                <!-- Step 1: User ID -->
+                <div class="bg-gray-800/50 rounded-xl p-4 border border-gray-700/60">
+                    <h4 class="font-semibold text-sm text-white mb-3 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center font-bold">1</span>
+                        Masukkan Data Akun
+                    </h4>
+                    <div id="account-inputs" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Dynamic inputs injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Step 2: Nominal -->
+                <div class="bg-gray-800/50 rounded-xl p-4 border border-gray-700/60">
+                    <h4 class="font-semibold text-sm text-white mb-3 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center font-bold">2</span>
+                        Pilih Nominal Top Up
+                    </h4>
+                    <div id="nominal-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        <!-- Nominals injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Step 3: Payment Method (QRIS Only) -->
+                <div class="bg-gray-800/50 rounded-xl p-4 border border-gray-700/60">
+                    <h4 class="font-semibold text-sm text-white mb-3 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center font-bold">3</span>
+                        Metode Pembayaran
+                    </h4>
+                    <div class="border-2 border-blue-500 bg-blue-500/10 rounded-xl p-4 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="bg-white text-gray-900 font-black text-xs px-2.5 py-1.5 rounded-md tracking-wider shadow">
+                                QRIS
+                            </div>
+                            <div>
+                                <p class="font-bold text-sm text-white">QRIS (Semua E-Wallet &amp; M-Banking)</p>
+                                <p class="text-xs text-gray-400">Bebas biaya admin • Verifikasi instan</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span id="qris-total-display" class="font-bold text-blue-400 text-sm">Rp 0</span>
+                            <p class="text-[10px] text-green-400 font-semibold">Terpilih Otomatis</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Error Message -->
+                <p id="checkout-error" class="hidden text-xs text-red-400 bg-red-500/10 border border-red-500/30 rounded-lg px-3 py-2"></p>
+
+                <!-- Submit Button -->
+                <button onclick="proceedToQRIS()" class="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-blue-600/30 transition">
+                    Bayar Sekarang via QRIS
+                </button>
+            </div>
+
+            <!-- Modal Body (QRIS Payment Step) -->
+            <div id="checkout-qris-step" class="hidden p-6 text-center space-y-5">
+                <div class="bg-white rounded-2xl p-5 max-w-xs mx-auto shadow-xl text-gray-900">
+                    <div class="flex items-center justify-between border-b border-gray-200 pb-2 mb-3">
+                        <span class="font-black text-lg tracking-wider text-gray-900">QRIS</span>
+                        <span class="text-[10px] font-bold bg-blue-100 text-blue-700 px-2 py-0.5 rounded">GPN</span>
+                    </div>
+                    <p class="text-xs font-semibold text-gray-600 mb-3">LevelUp Store (Demo)</p>
+                    <!-- Simulated QR Code SVG -->
+                    <div class="bg-white p-2 border-2 border-gray-200 rounded-xl inline-block mb-3">
+                        <svg width="150" height="150" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="100" height="100" fill="#ffffff"/>
+                            <path fill="#111827" d="M5,5 h28 v28 h-28 z M10,10 v18 h18 v-18 z M14,14 h10 v10 h-10 z"/>
+                            <path fill="#111827" d="M67,5 h28 v28 h-28 z M72,10 v18 h18 v-18 z M76,14 h10 v10 h-10 z"/>
+                            <path fill="#111827" d="M5,67 h28 v28 h-28 z M10,72 v18 h18 v-18 z M14,76 h10 v10 h-10 z"/>
+                            <rect x="40" y="10" width="6" height="6" fill="#111827"/>
+                            <rect x="52" y="10" width="6" height="6" fill="#111827"/>
+                            <rect x="46" y="22" width="12" height="6" fill="#111827"/>
+                            <rect x="10" y="40" width="12" height="6" fill="#111827"/>
+                            <rect x="28" y="40" width="6" height="12" fill="#111827"/>
+                            <rect x="40" y="40" width="18" height="18" fill="#2563eb" rx="2"/>
+                            <rect x="64" y="40" width="6" height="6" fill="#111827"/>
+                            <rect x="76" y="40" width="12" height="6" fill="#111827"/>
+                            <rect x="40" y="64" width="6" height="18" fill="#111827"/>
+                            <rect x="52" y="70" width="18" height="6" fill="#111827"/>
+                            <rect x="76" y="64" width="12" height="12" fill="#111827"/>
+                            <rect x="64" y="82" width="24" height="6" fill="#111827"/>
+                            <rect x="46" y="88" width="12" height="6" fill="#111827"/>
+                        </svg>
+                    </div>
+                    <p class="text-xs text-gray-500">Total Pembayaran</p>
+                    <p id="qris-invoice-amount" class="text-xl font-extrabold text-gray-900">Rp 0</p>
+                    <p id="qris-invoice-id" class="text-[11px] text-gray-500 mt-1 font-mono">INV-000000</p>
+                </div>
+
+                <div class="text-xs text-gray-300 space-y-1 max-w-sm mx-auto bg-gray-800/70 p-3 rounded-xl border border-gray-700">
+                    <p><strong class="text-white">Game:</strong> <span id="summary-game"></span></p>
+                    <p><strong class="text-white">Akun:</strong> <span id="summary-account"></span></p>
+                    <p><strong class="text-white">Item:</strong> <span id="summary-item"></span></p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 justify-center max-w-sm mx-auto">
+                    <button onclick="backToForm()" class="px-5 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 text-sm font-semibold transition">
+                        Kembali
+                    </button>
+                    <button onclick="confirmPaymentDemo()" class="px-5 py-2.5 rounded-xl bg-green-600 hover:bg-green-500 text-white text-sm font-bold shadow-lg shadow-green-600/20 transition flex-grow">
+                        Saya Sudah Bayar (Simulasi)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Body (Success Step) -->
+            <div id="checkout-success-step" class="hidden p-8 text-center space-y-4">
+                <div class="w-16 h-16 rounded-full bg-green-500/20 text-green-400 flex items-center justify-center text-3xl mx-auto border border-green-500/40">
+                    ✓
+                </div>
+                <h3 class="text-2xl font-extrabold text-white">Pembayaran QRIS Berhasil!</h3>
+                <p class="text-sm text-gray-300 max-w-sm mx-auto">
+                    Pesanan dengan nomor invoice <span id="success-invoice" class="font-mono font-bold text-blue-400"></span> telah selesai diproses.
+                </p>
+                <div class="pt-2">
+                    <button onclick="closeCheckoutModal()" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition">
+                        Selesai &amp; Kembali ke Beranda
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Track Transaction Modal -->
+    <div id="track-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="glass bg-gray-900 rounded-2xl max-w-md w-full border border-gray-700 p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-bold text-lg text-white">Cek Transaksi</h3>
+                <button onclick="closeTrackModal()" class="text-gray-400 hover:text-white p-1">✕</button>
+            </div>
+            <p class="text-xs text-gray-400 mb-3">Masukkan nomor invoice untuk melihat status pesanan Anda.</p>
+            <div class="flex gap-2 mb-4">
+                <input id="track-input" type="text" placeholder="Contoh: INV-849201" class="flex-grow bg-gray-800 border border-gray-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500">
+                <button onclick="searchTransaction()" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition">
+                    Cari
+                </button>
+            </div>
+            <div id="track-result" class="text-xs text-gray-300"></div>
+        </div>
+    </div>
+
+    <script>
+        // Data 3 Game Pilihan
+        const games = [
+            {
+                id: 'ml',
+                name: 'Mobile Legends',
+                publisher: 'Moonton',
+                badge: 'Terlaris',
+                gradient: 'from-blue-600 to-indigo-700',
+                icon: '⚔️',
+                needsZone: true,
+                accountLabel: 'User ID',
+                accountPlaceholder: 'Contoh: 12345678',
+                zonePlaceholder: 'Zone ID (mis. 2104)',
+                nominals: [
+                    { id: 'ml1', label: '86 Diamonds', price: 20000 },
+                    { id: 'ml2', label: '172 Diamonds', price: 39000 },
+                    { id: 'ml3', label: '257 Diamonds', price: 58000 },
+                    { id: 'ml4', label: '344 Diamonds', price: 77000 },
+                    { id: 'ml5', label: '514 Diamonds', price: 115000 },
+                    { id: 'ml6', label: 'Weekly Diamond Pass', price: 28000 }
+                ]
+            },
+            {
+                id: 'ff',
+                name: 'Free Fire',
+                publisher: 'Garena',
+                badge: 'Cepat',
+                gradient: 'from-orange-500 to-red-600',
+                icon: '🔥',
+                needsZone: false,
+                accountLabel: 'Player ID',
+                accountPlaceholder: 'Contoh: 987654321',
+                nominals: [
+                    { id: 'ff1', label: '70 Diamonds', price: 10000 },
+                    { id: 'ff2', label: '140 Diamonds', price: 20000 },
+                    { id: 'ff3', label: '355 Diamonds', price: 50000 },
+                    { id: 'ff4', label: '720 Diamonds', price: 100000 },
+                    { id: 'ff5', label: '1450 Diamonds', price: 200000 },
+                    { id: 'ff6', label: 'Membership Mingguan', price: 30000 }
+                ]
+            },
+            {
+                id: 'roblox',
+                name: 'Roblox',
+                publisher: 'Roblox Corporation',
+                badge: 'Populer',
+                gradient: 'from-emerald-500 to-teal-700',
+                icon: '🎮',
+                needsZone: false,
+                accountLabel: 'Username Roblox',
+                accountPlaceholder: 'Contoh: PlayerCool123',
+                nominals: [
+                    { id: 'rb1', label: '80 Robux', price: 15000 },
+                    { id: 'rb2', label: '400 Robux', price: 75000 },
+                    { id: 'rb3', label: '800 Robux', price: 149000 },
+                    { id: 'rb4', label: '1700 Robux', price: 299000 },
+                    { id: 'rb5', label: '4500 Robux', price: 749000 },
+                    { id: 'rb6', label: '10000 Robux', price: 1499000 }
+                ]
+            }
+        ];
+
+        let selectedGame = null;
+        let selectedNominal = null;
+        let currentInvoice = null;
+        const transactions = {};
+
+        function formatRupiah(num) {
+            return 'Rp ' + num.toLocaleString('id-ID');
+        }
+
+        function renderGames() {
+            const grid = document.getElementById('game-grid');
+            grid.innerHTML = games.map(game => `
+                <div onclick="openCheckoutModal('${game.id}')" class="group cursor-pointer glass rounded-2xl overflow-hidden border border-gray-800 hover:border-blue-500/60 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                    <div class="h-36 bg-gradient-to-br ${game.gradient} relative flex items-center justify-center p-4">
+                        <span class="text-6xl transform group-hover:scale-110 transition-transform duration-300 drop-shadow-xl">${game.icon}</span>
+                        <span class="absolute top-3 right-3 text-[10px] font-bold uppercase tracking-wider bg-black/40 text-white px-2.5 py-1 rounded-full backdrop-blur-sm">
+                            ${game.badge}
+                        </span>
+                    </div>
+                    <div class="p-5 flex items-center justify-between">
+                        <div>
+                            <h3 class="font-bold text-lg text-white group-hover:text-blue-400 transition">${game.name}</h3>
+                            <p class="text-xs text-gray-400">${game.publisher} • QRIS</p>
+                        </div>
+                        <div class="w-8 h-8 rounded-full bg-gray-800 group-hover:bg-blue-600 flex items-center justify-center text-white text-sm transition">
+                            →
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openCheckoutModal(gameId) {
+            selectedGame = games.find(g => g.id === gameId);
+            selectedNominal = null;
+
+            document.getElementById('modal-game-title').textContent = selectedGame.name;
+            document.getElementById('modal-game-sub').textContent = `${selectedGame.publisher} • Pembayaran khusus QRIS`;
+            const iconBox = document.getElementById('modal-game-icon');
+            iconBox.textContent = selectedGame.icon;
+            iconBox.className = `w-10 h-10 rounded-xl flex items-center justify-center text-xl bg-gradient-to-br ${selectedGame.gradient}`;
+
+            // Account inputs
+            const inputsContainer = document.getElementById('account-inputs');
+            if (selectedGame.needsZone) {
+                inputsContainer.innerHTML = `
+                    <input id="input-userid" type="text" placeholder="${selectedGame.accountPlaceholder}" class="bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500">
+                    <input id="input-zoneid" type="text" placeholder="${selectedGame.zonePlaceholder}" class="bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500">
+                `;
+            } else {
+                inputsContainer.innerHTML = `
+                    <input id="input-userid" type="text" placeholder="${selectedGame.accountPlaceholder}" class="sm:col-span-2 bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500">
+                `;
+            }
+
+            // Nominals
+            const nominalGrid = document.getElementById('nominal-grid');
+            nominalGrid.innerHTML = selectedGame.nominals.map(item => `
+                <button type="button" id="nom-${item.id}" onclick="selectNominal('${item.id}')" class="text-left p-3 rounded-xl bg-gray-900 border border-gray-700 hover:border-blue-500/60 transition">
+                    <p class="font-bold text-xs sm:text-sm text-white">${item.label}</p>
+                    <p class="text-xs text-blue-400 font-semibold mt-1">${formatRupiah(item.price)}</p>
+                </button>
+            `).join('');
+
+            document.getElementById('qris-total-display').textContent = 'Rp 0';
+            hideError();
+
+            // Reset steps
+            document.getElementById('checkout-form-step').classList.remove('hidden');
+            document.getElementById('checkout-qris-step').classList.add('hidden');
+            document.getElementById('checkout-success-step').classList.add('hidden');
+
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function selectNominal(itemId) {
+            selectedNominal = selectedGame.nominals.find(n => n.id === itemId);
+            selectedGame.nominals.forEach(n => {
+                const el = document.getElementById(`nom-${n.id}`);
+                if (n.id === itemId) {
+                    el.classList.add('item-selected');
+                } else {
+                    el.classList.remove('item-selected');
+                }
+            });
+            document.getElementById('qris-total-display').textContent = formatRupiah(selectedNominal.price);
+            hideError();
+        }
+
+        function showError(msg) {
+            const err = document.getElementById('checkout-error');
+            err.textContent = msg;
+            err.classList.remove('hidden');
+        }
+
+        function hideError() {
+            document.getElementById('checkout-error').classList.add('hidden');
+        }
+
+        function proceedToQRIS() {
+            const userId = document.getElementById('input-userid').value.trim();
+            const zoneEl = document.getElementById('input-zoneid');
+            const zoneId = zoneEl ? zoneEl.value.trim() : '';
+
+            if (!userId) {
+                showError(`Mohon masukkan ${selectedGame.accountLabel} terlebih dahulu.`);
+                return;
+            }
+            if (selectedGame.needsZone && !zoneId) {
+                showError('Mohon masukkan Zone ID Mobile Legends Anda.');
+                return;
+            }
+            if (!selectedNominal) {
+                showError('Mohon pilih nominal Top Up terlebih dahulu.');
+                return;
+            }
+
+            const accountText = selectedGame.needsZone ? `${userId} (${zoneId})` : userId;
+            currentInvoice = 'INV-' + Math.floor(100000 + Math.random() * 900000);
+
+            document.getElementById('qris-invoice-amount').textContent = formatRupiah(selectedNominal.price);
+            document.getElementById('qris-invoice-id').textContent = currentInvoice;
+            document.getElementById('summary-game').textContent = selectedGame.name;
+            document.getElementById('summary-account').textContent = accountText;
+            document.getElementById('summary-item').textContent = selectedNominal.label;
+
+            transactions[currentInvoice] = {
+                invoice: currentInvoice,
+                game: selectedGame.name,
+                account: accountText,
+                item: selectedNominal.label,
+                price: formatRupiah(selectedNominal.price),
+                status: 'Menunggu Pembayaran QRIS'
+            };
+
+            document.getElementById('checkout-form-step').classList.add('hidden');
+            document.getElementById('checkout-qris-step').classList.remove('hidden');
+        }
+
+        function backToForm() {
+            document.getElementById('checkout-qris-step').classList.add('hidden');
+            document.getElementById('checkout-form-step').classList.remove('hidden');
+        }
+
+        function confirmPaymentDemo() {
+            if (currentInvoice && transactions[currentInvoice]) {
+                transactions[currentInvoice].status = 'Berhasil (QRIS)';
+            }
+            document.getElementById('success-invoice').textContent = currentInvoice;
+            document.getElementById('checkout-qris-step').classList.add('hidden');
+            document.getElementById('checkout-success-step').classList.remove('hidden');
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openTrackModal() {
+            document.getElementById('track-result').innerHTML = '';
+            document.getElementById('track-input').value = '';
+            const modal = document.getElementById('track-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeTrackModal() {
+            const modal = document.getElementById('track-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function searchTransaction() {
+            const key = document.getElementById('track-input').value.trim().toUpperCase();
+            const res = document.getElementById('track-result');
+            if (!key) {
+                res.innerHTML = `<p class="text-red-400">Masukkan nomor invoice terlebih dahulu.</p>`;
+                return;
+            }
+            const trx = transactions[key];
+            if (!trx) {
+                res.innerHTML = `<div class="bg-gray-800/70 p-3 rounded-xl border border-gray-700 text-gray-400">Invoice <span class="font-mono text-white">${key}</span> belum ditemukan di sesi demo ini.</div>`;
+                return;
+            }
+            res.innerHTML = `
+                <div class="bg-gray-800/80 p-4 rounded-xl border border-gray-700 space-y-1.5">
+                    <p><strong class="text-white">Invoice:</strong> <span class="font-mono text-blue-400">${trx.invoice}</span></p>
+                    <p><strong class="text-white">Game:</strong> ${trx.game}</p>
+                    <p><strong class="text-white">Akun:</strong> ${trx.account}</p>
+                    <p><strong class="text-white">Item:</strong> ${trx.item} (${trx.price})</p>
+                    <p><strong class="text-white">Status:</strong> <span class="text-green-400 font-semibold">${trx.status}</span></p>
+                </div>
+            `;
+        }
+
+        function showHome() {
+            closeCheckoutModal();
+            closeTrackModal();
+        }
+
+        // Init
+        renderGames();
+    </script>
+</body>
+</html>
