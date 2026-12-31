@@ -72,9 +72,7 @@
   <!-- Navbar -->
   <header class="sticky top-0 z-40 border-b border-brand-border/80 bg-brand-dark/95 backdrop-blur-xl">
     <div class="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
-      <!-- Baris Utama -->
       <div class="flex h-14 sm:h-16 items-center justify-between gap-2 sm:gap-4">
-        <!-- Logo -->
         <button type="button" onclick="switchPage('beranda')" class="flex items-center gap-2 shrink-0 group text-left">
           <div class="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-500 shadow-lg shadow-violet-500/25 group-hover:scale-105 transition">
             <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -87,7 +85,6 @@
           </div>
         </button>
 
-        <!-- Search Bar (Desktop) -->
         <div class="hidden md:flex flex-1 max-w-sm relative">
           <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
@@ -96,7 +93,6 @@
             class="w-full rounded-xl border border-brand-border bg-brand-card/90 py-1.5 pl-10 pr-4 text-sm text-white placeholder-zinc-500 focus:border-cyan-500/70 focus:outline-none" />
         </div>
 
-        <!-- Nav Desktop -->
         <nav class="hidden md:flex items-center gap-1.5 text-xs sm:text-sm font-semibold">
           <button type="button" data-page="beranda" onclick="switchPage('beranda')"
             class="nav-tab whitespace-nowrap rounded-xl px-3 py-1.5 bg-cyan-500/15 border border-cyan-500/50 text-cyan-300 transition">
@@ -112,13 +108,17 @@
           </button>
         </nav>
 
-        <!-- Login Button -->
-        <button type="button" onclick="openLoginModal()" class="shrink-0 whitespace-nowrap rounded-xl border border-violet-500/40 bg-violet-600/15 px-3 py-1.5 text-xs font-semibold text-violet-300 hover:bg-violet-600 hover:text-white transition">
-          Masuk
-        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <a href="admin.html" class="whitespace-nowrap rounded-xl border border-amber-400/40 bg-amber-500/15 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-amber-300 hover:bg-amber-500 hover:text-zinc-950 transition">
+            Admin
+          </a>
+          <button type="button" onclick="openLoginModal()" class="whitespace-nowrap rounded-xl border border-violet-500/40 bg-violet-600/15 px-3 py-1.5 text-xs font-semibold text-violet-300 hover:bg-violet-600 hover:text-white transition">
+            Masuk
+          </button>
+        </div>
       </div>
 
-      <!-- Baris Navigasi & Pencarian Mobile (Rapi Satu Baris Masing-Masing) -->
+      <!-- Mobile Nav & Search -->
       <div class="md:hidden pb-2.5 space-y-2">
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           <button type="button" data-page="beranda" onclick="switchPage('beranda')"
@@ -149,24 +149,23 @@
   <!-- Main Content -->
   <main class="flex-1 mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
 
-    <!-- HALAMAN 1: BERANDA & KATALOG -->
+    <!-- HALAMAN 1: BERANDA -->
     <div id="page-beranda" class="page-view space-y-4 sm:space-y-5">
-      <!-- Compact Banner Promo Menjelang Akhir Tahun 2026 -->
       <div class="rounded-2xl border border-amber-400/30 bg-gradient-to-r from-[#24160d] via-[#171326] to-[#0c212e] p-4 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
         <div class="space-y-1 min-w-0">
           <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-300">
-            Promo Menjelang Akhir Tahun 2026
+            Event Promo Akhir Tahun 2026 • Diskon Aktif
           </span>
           <h1 class="text-base sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight leading-snug">
-            Top Up Game Cepat, <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-cyan-400">Penawaran Spesial Akhir 2026</span>
+            Top Up Game Cepat, <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-cyan-400">Harga Diskon Akhir 2026</span>
           </h1>
           <p class="text-xs sm:text-sm text-zinc-300">
-            Pembayaran instan via QRIS tanpa biaya admin untuk Mobile Legends, Free Fire, PUBG Mobile, dan Roblox.
+            Harga tersinkronisasi langsung dengan Firestore. Pembayaran instan via QRIS tanpa biaya admin.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
           <button type="button" onclick="switchPage('promo2026')" class="rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold text-zinc-950 hover:opacity-95 transition">
-            Detail Promo 2026
+            Lihat Daftar Diskon
           </button>
           <button type="button" onclick="openCheckoutModal('mlbb')" class="rounded-xl border border-cyan-500/40 bg-cyan-500/15 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-cyan-300 hover:bg-cyan-500/25 transition">
             Top Up ML
@@ -174,11 +173,10 @@
         </div>
       </div>
 
-      <!-- Katalog Header & Filter -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div>
           <h2 class="text-lg sm:text-2xl font-extrabold text-white tracking-tight">Daftar Game</h2>
-          <p class="text-xs text-zinc-400">Pilih game untuk melanjutkan pembayaran QRIS.</p>
+          <p class="text-xs text-zinc-400">Pilih game untuk melihat nominal dan harga promo.</p>
         </div>
         <div class="flex items-center gap-1.5 sm:gap-2" id="categoryFilters">
           <button type="button" data-cat="all" class="cat-btn rounded-xl border border-cyan-500/50 bg-cyan-500/15 px-3 py-1.5 text-xs font-semibold text-cyan-300 transition">Semua</button>
@@ -187,31 +185,34 @@
         </div>
       </div>
 
-      <!-- Games Grid -->
       <div id="gamesGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-4"></div>
 
-      <!-- Empty State -->
       <div id="emptyState" class="hidden py-10 text-center rounded-2xl border border-brand-border bg-brand-card/50">
         <p class="text-sm font-semibold text-white">Game tidak ditemukan</p>
         <p class="text-xs text-zinc-400 mt-1">Coba kata kunci lain atau pilih kategori "Semua".</p>
       </div>
     </div>
 
-    <!-- HALAMAN 2: PROMO MENJELANG AKHIR TAHUN 2026 -->
+    <!-- HALAMAN 2: PROMO EVENT & HARGA CORET DISKON 2026 -->
     <div id="page-promo2026" class="page-view hidden space-y-4 sm:space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Penawaran Terbatas</span>
-          <h1 class="text-lg sm:text-3xl font-extrabold text-white">Promo Menjelang Akhir Tahun 2026</h1>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Event Spesial Akhir Tahun 2026</span>
+          <h1 class="text-lg sm:text-3xl font-extrabold text-white">Promo Harga Coret Diskon</h1>
         </div>
-        <button type="button" onclick="switchPage('beranda')" class="rounded-xl border border-brand-border bg-brand-card px-3 py-1.5 text-xs font-semibold text-zinc-300 hover:text-white transition">
-          ← Kembali
-        </button>
+        <div class="flex items-center gap-2">
+          <a href="admin.html" class="rounded-xl border border-amber-400/40 bg-amber-500/15 px-3 py-1.5 text-xs font-bold text-amber-300 hover:bg-amber-500 hover:text-zinc-950 transition">
+            Atur di Admin
+          </a>
+          <button type="button" onclick="switchPage('beranda')" class="rounded-xl border border-brand-border bg-brand-card px-3 py-1.5 text-xs font-semibold text-zinc-300 hover:text-white transition">
+            ← Kembali
+          </button>
+        </div>
       </div>
 
       <div class="rounded-2xl border border-amber-400/30 bg-gradient-to-br from-[#23150c] via-[#151320] to-[#0f1d28] p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <p class="text-xs sm:text-sm text-zinc-200 max-w-xl leading-relaxed">
-          Rayakan penutup tahun 2026 dengan paket top up pilihan dan pembayaran QRIS bebas biaya admin. Berakhir tepat pergantian tahun menuju 2027.
+          Klik tombol <strong class="text-amber-300">Coret Diskon</strong> pada item promo untuk melihat perbandingan harga normal dan harga diskon, lalu langsung checkout lewat QRIS.
         </p>
         <div>
           <p class="text-[10px] font-bold uppercase tracking-widest text-amber-300 mb-1.5">Sisa Waktu Menuju 2027</p>
@@ -236,48 +237,8 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
-        <div class="rounded-2xl border border-brand-border bg-brand-card p-4 flex flex-col justify-between gap-3">
-          <div>
-            <span class="text-[10px] font-bold uppercase text-amber-300">Mobile Legends</span>
-            <h2 class="text-sm font-bold text-white mt-1">Bundling Akhir 2026</h2>
-            <p class="text-xs text-zinc-400 mt-1">Paket Diamonds &amp; Weekly Pass untuk push rank penutup tahun.</p>
-          </div>
-          <button type="button" onclick="openCheckoutModal('mlbb')" class="w-full rounded-xl bg-amber-500/20 border border-amber-400/35 py-2 text-xs font-bold text-amber-200 hover:bg-amber-500 hover:text-zinc-950 transition">
-            Pilih Paket ML
-          </button>
-        </div>
-        <div class="rounded-2xl border border-brand-border bg-brand-card p-4 flex flex-col justify-between gap-3">
-          <div>
-            <span class="text-[10px] font-bold uppercase text-orange-300">Free Fire</span>
-            <h2 class="text-sm font-bold text-white mt-1">Spesial Penutup Tahun</h2>
-            <p class="text-xs text-zinc-400 mt-1">Top up Diamonds cepat untuk item &amp; event akhir 2026.</p>
-          </div>
-          <button type="button" onclick="openCheckoutModal('freefire')" class="w-full rounded-xl bg-orange-500/20 border border-orange-400/35 py-2 text-xs font-bold text-orange-200 hover:bg-orange-500 hover:text-zinc-950 transition">
-            Pilih Paket FF
-          </button>
-        </div>
-        <div class="rounded-2xl border border-brand-border bg-brand-card p-4 flex flex-col justify-between gap-3">
-          <div>
-            <span class="text-[10px] font-bold uppercase text-cyan-300">PUBG Mobile</span>
-            <h2 class="text-sm font-bold text-white mt-1">Hemat UC Akhir 2026</h2>
-            <p class="text-xs text-zinc-400 mt-1">Isi UC praktis dengan QRIS tanpa biaya tambahan.</p>
-          </div>
-          <button type="button" onclick="openCheckoutModal('pubgm')" class="w-full rounded-xl bg-cyan-500/20 border border-cyan-400/35 py-2 text-xs font-bold text-cyan-200 hover:bg-cyan-500 hover:text-zinc-950 transition">
-            Pilih Paket PUBG
-          </button>
-        </div>
-        <div class="rounded-2xl border border-brand-border bg-brand-card p-4 flex flex-col justify-between gap-3">
-          <div>
-            <span class="text-[10px] font-bold uppercase text-violet-300">Roblox</span>
-            <h2 class="text-sm font-bold text-white mt-1">Voucher Liburan 2026</h2>
-            <p class="text-xs text-zinc-400 mt-1">Voucher siap pakai untuk menemani waktu liburan akhir tahun.</p>
-          </div>
-          <button type="button" onclick="openCheckoutModal('roblox')" class="w-full rounded-xl bg-violet-500/20 border border-violet-400/35 py-2 text-xs font-bold text-violet-200 hover:bg-violet-500 hover:text-white transition">
-            Pilih Voucher Roblox
-          </button>
-        </div>
-      </div>
+      <!-- Daftar Item Diskon Event -->
+      <div id="promoItemsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4"></div>
     </div>
 
     <!-- HALAMAN 3: CEK TRANSAKSI -->
@@ -317,10 +278,9 @@
     </div>
   </footer>
 
-  <!-- MODAL CHECKOUT TOP UP (Flex Column agar Footer Selalu Pas) -->
+  <!-- MODAL CHECKOUT TOP UP -->
   <div id="checkoutModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm p-2.5 sm:p-5 flex items-center justify-center">
     <div class="animate-modal relative w-full max-w-2xl max-h-[92dvh] flex flex-col rounded-2xl sm:rounded-3xl border border-brand-border bg-[#111118] shadow-2xl overflow-hidden">
-      <!-- Header -->
       <div class="shrink-0 flex items-center justify-between border-b border-brand-border bg-brand-card/95 px-4 sm:px-6 py-3">
         <div class="flex items-center gap-3 min-w-0">
           <img id="modalGameIcon" src="" alt="Game" class="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-xl object-cover border border-white/10" />
@@ -334,9 +294,7 @@
         </button>
       </div>
 
-      <!-- Body Scrollable -->
       <div class="flex-1 overflow-y-auto p-3.5 sm:p-5 space-y-3.5">
-        <!-- Step 1: Akun -->
         <div class="rounded-2xl border border-brand-border bg-brand-card/60 p-3 sm:p-4">
           <div class="flex items-center gap-2 mb-2">
             <span class="flex h-5 w-5 items-center justify-center rounded-full bg-violet-600 text-[11px] font-bold text-white">1</span>
@@ -356,16 +314,19 @@
           </div>
         </div>
 
-        <!-- Step 2: Nominal -->
         <div class="rounded-2xl border border-brand-border bg-brand-card/60 p-3 sm:p-4">
-          <div class="flex items-center gap-2 mb-2">
-            <span class="flex h-5 w-5 items-center justify-center rounded-full bg-violet-600 text-[11px] font-bold text-white">2</span>
-            <h4 class="text-xs sm:text-sm font-bold text-white">Pilih Nominal</h4>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2">
+              <span class="flex h-5 w-5 items-center justify-center rounded-full bg-violet-600 text-[11px] font-bold text-white">2</span>
+              <h4 class="text-xs sm:text-sm font-bold text-white">Pilih Nominal</h4>
+            </div>
+            <button type="button" onclick="toggleAllStrike()" class="rounded-lg border border-amber-400/40 bg-amber-500/15 px-2.5 py-1 text-[10px] font-bold text-amber-300 hover:bg-amber-500 hover:text-zinc-950 transition">
+              Coret Diskon
+            </button>
           </div>
           <div id="nominalGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
         </div>
 
-        <!-- Step 3: QRIS -->
         <div class="rounded-2xl border border-brand-border bg-brand-card/60 p-3 sm:p-4">
           <div class="flex items-center gap-2 mb-2">
             <span class="flex h-5 w-5 items-center justify-center rounded-full bg-violet-600 text-[11px] font-bold text-white">3</span>
@@ -382,7 +343,6 @@
           </div>
         </div>
 
-        <!-- Step 4: Kontak -->
         <div class="rounded-2xl border border-brand-border bg-brand-card/60 p-3 sm:p-4">
           <label for="inputContact" class="block text-xs font-bold text-white mb-1">Kontak (Opsional)</label>
           <input id="inputContact" type="text" placeholder="No. WhatsApp atau Email"
@@ -390,7 +350,6 @@
         </div>
       </div>
 
-      <!-- Footer Modal Tetap Terlihat -->
       <div class="shrink-0 border-t border-brand-border bg-brand-card px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
         <div class="min-w-0">
           <p class="text-[11px] text-zinc-400 truncate">Total (<span id="summaryItemName" class="text-zinc-200">-</span>)</p>
@@ -457,14 +416,31 @@
     </div>
   </div>
 
-  <script>
-    const games = [
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+      getFirestore, collection, doc, getDocs, setDoc, addDoc, getDoc, onSnapshot
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAehb26pn72UBrNNasAVci30fp7D3ZEKnk",
+      authDomain: "scam-top.firebaseapp.com",
+      projectId: "scam-top",
+      storageBucket: "scam-top.firebasestorage.app",
+      messagingSenderId: "1092010531309",
+      appId: "1:1092010531309:web:bffb7794db9276f8446fe4"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const defaultGames = [
       {
         id: 'mlbb',
         name: 'Mobile Legends',
         publisher: 'Moonton',
         category: 'mobile',
-        badge: 'Akhir 2026',
+        badge: 'Promo 2026',
         image: 'ml.jpg',
         abbr: 'ML',
         gradient: 'from-violet-600 via-indigo-600 to-cyan-500',
@@ -473,12 +449,12 @@
         userPlaceholder: '123456789',
         serverPlaceholder: '1234',
         items: [
-          { name: '86 Diamonds', price: 20000 },
-          { name: '172 Diamonds', price: 39000, tag: 'Populer' },
-          { name: '257 Diamonds', price: 58000 },
-          { name: '344 Diamonds', price: 78000 },
-          { name: '514 Diamonds', price: 115000, tag: 'Hemat' },
-          { name: 'Weekly Diamond Pass', price: 28000 },
+          { name: '86 Diamonds', normalPrice: 24000, promoPrice: 20000, discountActive: true },
+          { name: '172 Diamonds', normalPrice: 46000, promoPrice: 39000, discountActive: true },
+          { name: '257 Diamonds', normalPrice: 65000, promoPrice: 58000, discountActive: false },
+          { name: '344 Diamonds', normalPrice: 88000, promoPrice: 78000, discountActive: true },
+          { name: '514 Diamonds', normalPrice: 128000, promoPrice: 115000, discountActive: true },
+          { name: 'Weekly Diamond Pass', normalPrice: 32000, promoPrice: 28000, discountActive: true },
         ]
       },
       {
@@ -486,19 +462,19 @@
         name: 'Free Fire',
         publisher: 'Garena',
         category: 'mobile',
-        badge: 'Akhir 2026',
+        badge: 'Promo 2026',
         image: 'free-fire.jpg',
         abbr: 'FF',
         gradient: 'from-amber-500 via-orange-600 to-rose-600',
         needsServer: false,
         userPlaceholder: '1029384756',
         items: [
-          { name: '70 Diamonds', price: 10000 },
-          { name: '140 Diamonds', price: 20000, tag: 'Populer' },
-          { name: '355 Diamonds', price: 50000 },
-          { name: '720 Diamonds', price: 98000, tag: 'Hemat' },
-          { name: '1450 Diamonds', price: 195000 },
-          { name: 'Membership Mingguan', price: 30000 },
+          { name: '70 Diamonds', normalPrice: 12000, promoPrice: 10000, discountActive: true },
+          { name: '140 Diamonds', normalPrice: 24000, promoPrice: 20000, discountActive: true },
+          { name: '355 Diamonds', normalPrice: 56000, promoPrice: 50000, discountActive: false },
+          { name: '720 Diamonds', normalPrice: 112000, promoPrice: 98000, discountActive: true },
+          { name: '1450 Diamonds', normalPrice: 215000, promoPrice: 195000, discountActive: false },
+          { name: 'Membership Mingguan', normalPrice: 34000, promoPrice: 30000, discountActive: true },
         ]
       },
       {
@@ -506,17 +482,17 @@
         name: 'PUBG Mobile',
         publisher: 'Tencent Games',
         category: 'mobile',
-        badge: 'Populer',
+        badge: 'Diskon',
         image: 'pubg.jpg',
         abbr: 'PUBG',
         gradient: 'from-yellow-500 via-amber-600 to-zinc-700',
         needsServer: false,
         userPlaceholder: '5123456789',
         items: [
-          { name: '60 UC', price: 15000 },
-          { name: '325 UC', price: 75000, tag: 'Populer' },
-          { name: '660 UC', price: 150000, tag: 'Hemat' },
-          { name: '1800 UC', price: 375000 },
+          { name: '60 UC', normalPrice: 18000, promoPrice: 15000, discountActive: true },
+          { name: '325 UC', normalPrice: 85000, promoPrice: 75000, discountActive: true },
+          { name: '660 UC', normalPrice: 168000, promoPrice: 150000, discountActive: true },
+          { name: '1800 UC', normalPrice: 410000, promoPrice: 375000, discountActive: false },
         ]
       },
       {
@@ -532,23 +508,35 @@
         userLabel: 'Username Roblox',
         userPlaceholder: 'UsernameKamu',
         items: [
-          { name: 'Voucher Rp 50.000', price: 50000 },
-          { name: 'Voucher Rp 100.000', price: 98000, tag: 'Populer' },
-          { name: 'Voucher Rp 200.000', price: 195000, tag: 'Hemat' },
-          { name: 'Voucher Rp 500.000', price: 485000 },
+          { name: 'Voucher Rp 50.000', normalPrice: 53000, promoPrice: 50000, discountActive: true },
+          { name: 'Voucher Rp 100.000', normalPrice: 105000, promoPrice: 98000, discountActive: true },
+          { name: 'Voucher Rp 200.000', normalPrice: 205000, promoPrice: 195000, discountActive: true },
+          { name: 'Voucher Rp 500.000', normalPrice: 500000, promoPrice: 485000, discountActive: false },
         ]
       }
     ];
 
+    let games = structuredClone(defaultGames);
     let activeCategory = 'all';
     let searchQuery = '';
     let selectedGame = null;
     let selectedItemIndex = 0;
-    let orders = {};
+    let strikeOverrides = {}; // { "gameId-itemIdx": boolean }
 
-    const formatRp = (num) => 'Rp ' + num.toLocaleString('id-ID');
+    const formatRp = (num) => 'Rp ' + Number(num || 0).toLocaleString('id-ID');
 
-    function switchPage(pageName) {
+    const getEffectivePrice = (item, gameId, idx) => {
+      const key = `${gameId}-${idx}`;
+      const isStruck = strikeOverrides[key] !== undefined ? strikeOverrides[key] : Boolean(item.discountActive);
+      return isStruck ? Number(item.promoPrice) : Number(item.normalPrice);
+    };
+
+    const isItemStruck = (item, gameId, idx) => {
+      const key = `${gameId}-${idx}`;
+      return strikeOverrides[key] !== undefined ? strikeOverrides[key] : Boolean(item.discountActive);
+    };
+
+    window.switchPage = function(pageName) {
       document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
       document.getElementById(`page-${pageName}`).classList.remove('hidden');
 
@@ -565,7 +553,7 @@
         }
       });
       window.scrollTo({ top: 0, behavior: 'instant' });
-    }
+    };
 
     function updateCountdown() {
       const target = new Date('2027-01-01T00:00:00+07:00').getTime();
@@ -603,22 +591,92 @@
       }
 
       empty.classList.add('hidden');
-      grid.innerHTML = filtered.map(game => `
-        <button type="button" onclick="openCheckoutModal('${game.id}')"
-          class="group w-full text-left rounded-2xl border border-brand-border bg-brand-card p-3 sm:p-3.5 hover:border-cyan-500/60 hover:-translate-y-0.5 transition relative overflow-hidden">
-          <span class="absolute top-2.5 right-2.5 z-10 rounded-full bg-black/70 border border-amber-400/30 px-2 py-0.5 text-[10px] font-bold text-amber-300">${game.badge}</span>
-          <div class="aspect-[16/10] w-full rounded-xl bg-gradient-to-br ${game.gradient} relative overflow-hidden mb-2.5">
-            <img src="${game.image}" alt="${game.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="hidden absolute inset-0 items-center justify-center">
-              <span class="text-xl sm:text-2xl font-black text-white">${game.abbr}</span>
+      grid.innerHTML = filtered.map(game => {
+        const hasPromo = (game.items || []).some(it => it.discountActive);
+        return `
+          <button type="button" onclick="openCheckoutModal('${game.id}')"
+            class="group w-full text-left rounded-2xl border border-brand-border bg-brand-card p-3 sm:p-3.5 hover:border-cyan-500/60 hover:-translate-y-0.5 transition relative overflow-hidden">
+            <span class="absolute top-2.5 right-2.5 z-10 rounded-full bg-black/70 border border-amber-400/30 px-2 py-0.5 text-[10px] font-bold text-amber-300">${hasPromo ? 'Diskon 2026' : game.badge}</span>
+            <div class="aspect-[16/10] w-full rounded-xl bg-gradient-to-br ${game.gradient} relative overflow-hidden mb-2.5">
+              <img src="${game.image}" alt="${game.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="hidden absolute inset-0 items-center justify-center">
+                <span class="text-xl sm:text-2xl font-black text-white">${game.abbr}</span>
+              </div>
             </div>
-          </div>
-          <h3 class="text-sm font-bold text-white group-hover:text-cyan-400 transition truncate">${game.name}</h3>
-          <p class="text-[11px] sm:text-xs text-zinc-400 truncate">${game.publisher}</p>
-        </button>
-      `).join('');
+            <h3 class="text-sm font-bold text-white group-hover:text-cyan-400 transition truncate">${game.name}</h3>
+            <p class="text-[11px] sm:text-xs text-zinc-400 truncate">${game.publisher}</p>
+          </button>
+        `;
+      }).join('');
     }
+
+    function renderPromoItems() {
+      const promoGrid = document.getElementById('promoItemsGrid');
+      const promoList = [];
+      games.forEach(game => {
+        (game.items || []).forEach((item, idx) => {
+          if (item.discountActive) {
+            promoList.push({ game, item, idx });
+          }
+        });
+      });
+
+      if (promoList.length === 0) {
+        promoGrid.innerHTML = `
+          <div class="col-span-full rounded-2xl border border-brand-border bg-brand-card p-6 text-center text-xs sm:text-sm text-zinc-400">
+            Belum ada item diskon aktif. Aktifkan melalui <a href="admin.html" class="text-amber-300 underline font-semibold">halaman Admin</a>.
+          </div>
+        `;
+        return;
+      }
+
+      promoGrid.innerHTML = promoList.map(({ game, item, idx }) => {
+        const struck = isItemStruck(item, game.id, idx);
+        const activePrice = getEffectivePrice(item, game.id, idx);
+        return `
+          <div class="rounded-2xl border border-brand-border bg-brand-card p-4 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-bold uppercase text-amber-300">${game.name}</span>
+                <button type="button" onclick="togglePromoCardStrike('${game.id}', ${idx})"
+                  class="rounded-lg border border-amber-400/40 bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-200 hover:bg-amber-500 hover:text-zinc-950 transition">
+                  ${struck ? 'Batal Coret' : 'Coret Diskon'}
+                </button>
+              </div>
+              <h2 class="text-sm font-bold text-white mt-1.5">${item.name}</h2>
+              <div class="mt-2 flex items-baseline gap-2">
+                ${struck ? `<span class="text-xs line-through text-zinc-500">${formatRp(item.normalPrice)}</span>` : ''}
+                <span class="text-sm font-extrabold text-cyan-400">${formatRp(activePrice)}</span>
+              </div>
+            </div>
+            <button type="button" onclick="openCheckoutModal('${game.id}', ${idx})"
+              class="w-full rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 py-2 text-xs font-bold text-white hover:opacity-95 transition">
+              Top Up via QRIS
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.togglePromoCardStrike = function(gameId, idx) {
+      const key = `${gameId}-${idx}`;
+      const game = games.find(g => g.id === gameId);
+      const current = isItemStruck(game.items[idx], gameId, idx);
+      strikeOverrides[key] = !current;
+      renderPromoItems();
+    };
+
+    window.toggleAllStrike = function() {
+      if (!selectedGame) return;
+      selectedGame.items.forEach((item, idx) => {
+        const key = `${selectedGame.id}-${idx}`;
+        const current = isItemStruck(item, selectedGame.id, idx);
+        strikeOverrides[key] = !current;
+      });
+      renderNominals();
+      updateSummary();
+    };
 
     document.querySelectorAll('.cat-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -641,10 +699,10 @@
     document.getElementById('searchInput').addEventListener('input', handleSearch);
     document.getElementById('searchInputMobile').addEventListener('input', handleSearch);
 
-    function openCheckoutModal(gameId) {
+    window.openCheckoutModal = function(gameId, preselectIdx = 0) {
       selectedGame = games.find(g => g.id === gameId);
       if (!selectedGame) return;
-      selectedItemIndex = 0;
+      selectedItemIndex = preselectIdx;
 
       document.getElementById('modalGameIcon').src = selectedGame.image;
       document.getElementById('modalGameIcon').alt = selectedGame.name;
@@ -669,40 +727,46 @@
       updateSummary();
       document.getElementById('checkoutModal').classList.remove('hidden');
       document.body.classList.add('overflow-hidden');
-    }
+    };
 
-    function closeCheckoutModal() {
+    window.closeCheckoutModal = function() {
       document.getElementById('checkoutModal').classList.add('hidden');
       document.body.classList.remove('overflow-hidden');
-    }
+    };
 
     function renderNominals() {
       document.getElementById('nominalGrid').innerHTML = selectedGame.items.map((item, idx) => {
         const active = idx === selectedItemIndex;
+        const struck = isItemStruck(item, selectedGame.id, idx);
+        const price = getEffectivePrice(item, selectedGame.id, idx);
         return `
           <button type="button" onclick="selectNominal(${idx})"
             class="text-left rounded-xl border p-2.5 transition ${active ? 'border-cyan-400 bg-cyan-500/15' : 'border-brand-border bg-brand-dark hover:border-zinc-600'}">
-            ${item.tag ? `<span class="inline-block mb-1 rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 px-2 py-0.5 text-[9px] font-bold text-white">${item.tag}</span>` : ''}
+            ${struck ? `<span class="inline-block mb-1 rounded-full bg-amber-500/20 border border-amber-400/30 px-2 py-0.5 text-[9px] font-bold text-amber-300">Diskon</span>` : ''}
             <p class="text-xs font-bold text-white leading-tight">${item.name}</p>
-            <p class="text-[11px] sm:text-xs font-semibold text-cyan-400 mt-0.5">${formatRp(item.price)}</p>
+            <div class="mt-0.5 flex items-baseline gap-1.5 flex-wrap">
+              ${struck ? `<span class="text-[10px] line-through text-zinc-500">${formatRp(item.normalPrice)}</span>` : ''}
+              <span class="text-[11px] sm:text-xs font-semibold text-cyan-400">${formatRp(price)}</span>
+            </div>
           </button>
         `;
       }).join('');
     }
 
-    function selectNominal(idx) {
+    window.selectNominal = function(idx) {
       selectedItemIndex = idx;
       renderNominals();
       updateSummary();
-    }
+    };
 
     function updateSummary() {
       const item = selectedGame.items[selectedItemIndex];
+      const total = getEffectivePrice(item, selectedGame.id, selectedItemIndex);
       document.getElementById('summaryItemName').textContent = item.name;
-      document.getElementById('summaryTotalPrice').textContent = formatRp(item.price);
+      document.getElementById('summaryTotalPrice').textContent = formatRp(total);
     }
 
-    function submitOrder() {
+    window.submitOrder = async function() {
       const userId = document.getElementById('inputUserId').value.trim();
       const serverId = document.getElementById('inputServerId').value.trim();
       if (!userId) {
@@ -715,84 +779,134 @@
       }
 
       const item = selectedGame.items[selectedItemIndex];
+      const total = getEffectivePrice(item, selectedGame.id, selectedItemIndex);
       const invoice = `INV-2026${Math.floor(100000 + Math.random() * 900000)}`;
       const target = selectedGame.needsServer ? `${userId} (${serverId})` : userId;
 
-      orders[invoice] = {
+      const orderData = {
         invoice,
         game: selectedGame.name,
         item: item.name,
         target,
-        total: item.price,
-        status: 'Menunggu Pembayaran QRIS'
+        total,
+        status: 'Menunggu Pembayaran QRIS',
+        createdAt: new Date().toISOString()
       };
+
+      try {
+        await setDoc(doc(db, 'orders', invoice), orderData);
+      } catch (err) {
+        console.error(err);
+      }
 
       document.getElementById('confirmInvoice').textContent = invoice;
       document.getElementById('confirmGame').textContent = selectedGame.name;
       document.getElementById('confirmItem').textContent = item.name;
       document.getElementById('confirmTarget').textContent = target;
-      document.getElementById('confirmTotal').textContent = formatRp(item.price);
+      document.getElementById('confirmTotal').textContent = formatRp(total);
 
       closeCheckoutModal();
       document.getElementById('confirmModal').classList.remove('hidden');
       document.body.classList.add('overflow-hidden');
-    }
+    };
 
-    function closeConfirmModal() {
+    window.closeConfirmModal = function() {
       document.getElementById('confirmModal').classList.add('hidden');
       document.body.classList.remove('overflow-hidden');
-    }
+    };
 
-    function copyInvoice() {
+    window.copyInvoice = function() {
       const inv = document.getElementById('confirmInvoice').textContent;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(inv).catch(() => {});
       }
       showToast(`Invoice ${inv} disalin.`);
-    }
+    };
 
-    document.getElementById('checkTxForm').addEventListener('submit', (e) => {
+    document.getElementById('checkTxForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const inv = document.getElementById('txInvoiceInput').value.trim().toUpperCase();
       const box = document.getElementById('txResult');
       box.classList.remove('hidden');
 
-      const order = orders[inv];
-      if (!order) {
-        box.innerHTML = `<p class="text-xs sm:text-sm font-semibold text-rose-400">Invoice ${inv || '-'} tidak ditemukan.</p>`;
+      if (!inv) {
+        box.innerHTML = `<p class="text-xs sm:text-sm font-semibold text-rose-400">Masukkan nomor invoice terlebih dahulu.</p>`;
         return;
       }
 
-      box.innerHTML = `
-        <div class="space-y-2 text-xs sm:text-sm">
-          <div class="flex items-center justify-between pb-2 border-b border-brand-border">
-            <span class="font-mono font-bold text-cyan-400">${order.invoice}</span>
-            <span class="rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300">${order.status}</span>
+      try {
+        const snap = await getDoc(doc(db, 'orders', inv));
+        if (!snap.exists()) {
+          box.innerHTML = `<p class="text-xs sm:text-sm font-semibold text-rose-400">Invoice ${inv} tidak ditemukan.</p>`;
+          return;
+        }
+        const order = snap.data();
+        box.innerHTML = `
+          <div class="space-y-2 text-xs sm:text-sm">
+            <div class="flex items-center justify-between pb-2 border-b border-brand-border">
+              <span class="font-mono font-bold text-cyan-400">${order.invoice}</span>
+              <span class="rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300">${order.status}</span>
+            </div>
+            <p class="text-xs text-zinc-300"><strong>Game:</strong> ${order.game} • <strong>Item:</strong> ${order.item}</p>
+            <p class="text-xs text-zinc-300"><strong>Tujuan:</strong> <span class="font-mono">${order.target}</span> • <strong>Total:</strong> <span class="text-cyan-400 font-bold">${formatRp(order.total)}</span></p>
           </div>
-          <p class="text-xs text-zinc-300"><strong>Game:</strong> ${order.game} • <strong>Item:</strong> ${order.item}</p>
-          <p class="text-xs text-zinc-300"><strong>Tujuan:</strong> <span class="font-mono">${order.target}</span> • <strong>Total:</strong> <span class="text-cyan-400 font-bold">${formatRp(order.total)}</span></p>
-        </div>
-      `;
+        `;
+      } catch (err) {
+        box.innerHTML = `<p class="text-xs sm:text-sm font-semibold text-rose-400">Gagal memuat data transaksi dari Firestore.</p>`;
+      }
     });
 
-    function openLoginModal() {
+    window.openLoginModal = function() {
       document.getElementById('loginModal').classList.remove('hidden');
       document.body.classList.add('overflow-hidden');
-    }
-    function closeLoginModal() {
+    };
+    window.closeLoginModal = function() {
       document.getElementById('loginModal').classList.add('hidden');
       document.body.classList.remove('overflow-hidden');
-    }
+    };
     document.getElementById('loginForm').addEventListener('submit', (e) => {
       e.preventDefault();
       closeLoginModal();
       showToast('Berhasil masuk.');
     });
 
-    window.addEventListener('DOMContentLoaded', () => {
+    async function seedDefaultGamesIfEmpty() {
+      const snap = await getDocs(collection(db, 'games'));
+      if (snap.empty) {
+        for (const g of defaultGames) {
+          await setDoc(doc(db, 'games', g.id), g);
+        }
+      }
+    }
+
+    function listenGamesFromFirestore() {
+      onSnapshot(collection(db, 'games'), (snapshot) => {
+        if (!snapshot.empty) {
+          const orderMap = { mlbb: 1, freefire: 2, pubgm: 3, roblox: 4 };
+          const list = [];
+          snapshot.forEach(d => list.push({ id: d.id, ...d.data() }));
+          list.sort((a, b) => (orderMap[a.id] || 99) - (orderMap[b.id] || 99));
+          games = list;
+        }
+        renderGames();
+        renderPromoItems();
+      }, () => {
+        renderGames();
+        renderPromoItems();
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
       renderGames();
+      renderPromoItems();
       updateCountdown();
       setInterval(updateCountdown, 1000);
+      try {
+        await seedDefaultGamesIfEmpty();
+      } catch (err) {
+        console.error(err);
+      }
+      listenGamesFromFirestore();
     });
   </script>
 </body>
