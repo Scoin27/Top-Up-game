@@ -227,7 +227,6 @@
         </div>
       </div>
 
-      <!-- Daftar Item Diskon Event -->
       <div id="promoItemsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4"></div>
     </div>
 
@@ -255,6 +254,83 @@
         </form>
 
         <div id="txResult" class="hidden mt-4 rounded-xl border border-brand-border bg-brand-dark/80 p-3.5"></div>
+      </div>
+    </div>
+
+    <!-- HALAMAN 4: PEMBAYARAN QRIS -->
+    <div id="page-qris" class="page-view hidden space-y-4 sm:space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Pembayaran Instan</span>
+          <h1 class="text-lg sm:text-3xl font-extrabold text-white">Scan Kode QRIS</h1>
+        </div>
+        <button type="button" onclick="switchPage('beranda')" class="rounded-xl border border-brand-border bg-brand-card px-3 py-1.5 text-xs font-semibold text-zinc-300 hover:text-white transition">
+          ← Kembali ke Beranda
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 items-start">
+        <!-- Kartu Gambar QRIS -->
+        <div class="rounded-2xl border border-brand-border bg-brand-card p-4 sm:p-6 flex flex-col items-center text-center">
+          <span class="rounded-full bg-cyan-500/15 border border-cyan-400/30 px-3 py-1 text-[11px] font-bold text-cyan-300 mb-3">
+            QRIS • Semua E-Wallet &amp; Mobile Banking
+          </span>
+
+          <div class="w-full max-w-[280px] aspect-square rounded-2xl border border-brand-border bg-white p-3 flex items-center justify-center overflow-hidden">
+            <img src="qris.jpg" alt="Kode Pembayaran QRIS" class="w-full h-full object-contain"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="hidden w-full h-full items-center justify-center text-center p-4 text-xs text-zinc-700">
+              Gambar <strong>qris.jpg</strong> belum ditemukan. Pastikan file <code>qris.jpg</code> ada di folder yang sama dengan <code>index.html</code>.
+            </div>
+          </div>
+
+          <p class="text-xs text-zinc-400 mt-3">
+            Arahkan kamera aplikasi pembayaran Anda ke kode QRIS di atas.
+          </p>
+        </div>
+
+        <!-- Detail Pesanan -->
+        <div class="rounded-2xl border border-brand-border bg-brand-card p-4 sm:p-6 space-y-3">
+          <h2 class="text-base sm:text-lg font-extrabold text-white">Rincian Tagihan</h2>
+
+          <div class="rounded-xl border border-brand-border bg-brand-dark/90 p-3.5 space-y-2 text-xs sm:text-sm">
+            <div class="flex justify-between items-center gap-2 pb-2 border-b border-brand-border">
+              <span class="text-zinc-400">No. Invoice</span>
+              <button type="button" onclick="copyQrisInvoice()" class="font-mono font-bold text-cyan-400 hover:text-cyan-300">
+                <span id="qrisInvoice">INV-20260000</span> (Salin)
+              </button>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-zinc-400">Game</span>
+              <span id="qrisGame" class="font-semibold text-white">-</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-zinc-400">Item</span>
+              <span id="qrisItem" class="font-semibold text-white">-</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-zinc-400">Tujuan Akun</span>
+              <span id="qrisTarget" class="font-mono text-zinc-200 break-all">-</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-zinc-400">Biaya Admin</span>
+              <span class="font-semibold text-emerald-400">Rp 0 (Gratis)</span>
+            </div>
+            <div class="flex justify-between gap-2 pt-2 border-t border-brand-border">
+              <span class="text-zinc-400">Total Bayar</span>
+              <span id="qrisTotal" class="font-extrabold text-cyan-400 text-sm sm:text-base">Rp 0</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+            <button type="button" onclick="openTxFromQris()" class="flex-1 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 py-2.5 text-xs sm:text-sm font-bold text-white hover:opacity-95 transition">
+              Cek Status Transaksi
+            </button>
+            <button type="button" onclick="switchPage('beranda')" class="rounded-xl border border-brand-border bg-brand-dark px-4 py-2.5 text-xs sm:text-sm font-semibold text-zinc-300 hover:text-white transition">
+              Selesai
+            </button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -344,35 +420,6 @@
           Bayar via QRIS
         </button>
       </div>
-    </div>
-  </div>
-
-  <!-- MODAL KONFIRMASI PESANAN -->
-  <div id="confirmModal" class="fixed inset-0 z-[60] hidden bg-black/80 backdrop-blur-sm p-3 sm:p-4 flex items-center justify-center">
-    <div class="animate-modal w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-3xl border border-brand-border bg-[#12121b] p-5 sm:p-6 shadow-2xl text-center">
-      <div class="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 mb-3">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-      </div>
-      <h3 class="text-lg font-extrabold text-white">Invoice QRIS Terbit</h3>
-      <p class="text-xs text-zinc-400 mt-1">Gunakan nomor invoice di bawah untuk mengecek status pesanan.</p>
-
-      <div class="mt-4 rounded-2xl border border-brand-border bg-brand-dark/90 p-3.5 text-left space-y-2 text-xs">
-        <div class="flex justify-between items-center gap-2 pb-2 border-b border-brand-border">
-          <span class="text-zinc-400">No. Invoice</span>
-          <button type="button" onclick="copyInvoice()" class="font-mono font-bold text-cyan-400 hover:text-cyan-300">
-            <span id="confirmInvoice">INV-20260000</span> (Salin)
-          </button>
-        </div>
-        <div class="flex justify-between gap-2"><span class="text-zinc-400">Game</span><span id="confirmGame" class="font-semibold text-white"></span></div>
-        <div class="flex justify-between gap-2"><span class="text-zinc-400">Item</span><span id="confirmItem" class="font-semibold text-white"></span></div>
-        <div class="flex justify-between gap-2"><span class="text-zinc-400">Tujuan</span><span id="confirmTarget" class="font-mono text-zinc-200 break-all"></span></div>
-        <div class="flex justify-between gap-2"><span class="text-zinc-400">Pembayaran</span><span class="font-semibold text-cyan-300">QRIS</span></div>
-        <div class="flex justify-between gap-2 pt-2 border-t border-brand-border"><span class="text-zinc-400">Total</span><span id="confirmTotal" class="font-bold text-cyan-400"></span></div>
-      </div>
-
-      <button type="button" onclick="closeConfirmModal()" class="mt-4 w-full rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 py-2.5 text-sm font-bold text-white hover:opacity-95 transition">
-        Selesai
-      </button>
     </div>
   </div>
 
@@ -748,28 +795,29 @@
         console.error(err);
       }
 
-      document.getElementById('confirmInvoice').textContent = invoice;
-      document.getElementById('confirmGame').textContent = selectedGame.name;
-      document.getElementById('confirmItem').textContent = item.name;
-      document.getElementById('confirmTarget').textContent = target;
-      document.getElementById('confirmTotal').textContent = formatRp(total);
+      document.getElementById('qrisInvoice').textContent = invoice;
+      document.getElementById('qrisGame').textContent = selectedGame.name;
+      document.getElementById('qrisItem').textContent = item.name;
+      document.getElementById('qrisTarget').textContent = target;
+      document.getElementById('qrisTotal').textContent = formatRp(total);
 
       closeCheckoutModal();
-      document.getElementById('confirmModal').classList.remove('hidden');
-      document.body.classList.add('overflow-hidden');
+      switchPage('qris');
     };
 
-    window.closeConfirmModal = function() {
-      document.getElementById('confirmModal').classList.add('hidden');
-      document.body.classList.remove('overflow-hidden');
-    };
-
-    window.copyInvoice = function() {
-      const inv = document.getElementById('confirmInvoice').textContent;
+    window.copyQrisInvoice = function() {
+      const inv = document.getElementById('qrisInvoice').textContent;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(inv).catch(() => {});
       }
       showToast(`Invoice ${inv} disalin.`);
+    };
+
+    window.openTxFromQris = function() {
+      const inv = document.getElementById('qrisInvoice').textContent;
+      document.getElementById('txInvoiceInput').value = inv;
+      switchPage('transaksi');
+      document.getElementById('checkTxForm').requestSubmit();
     };
 
     document.getElementById('checkTxForm').addEventListener('submit', async (e) => {
