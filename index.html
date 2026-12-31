@@ -198,7 +198,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Event Spesial Akhir Tahun 2026</span>
-          <h1 class="text-lg sm:text-3xl font-extrabold text-white">Promo Harga Coret Diskon</h1>
+          <h1 class="text-lg sm:text-3xl font-extrabold text-white">Promo Harga Diskon</h1>
         </div>
         <div class="flex items-center gap-2">
           <a href="admin.html" class="rounded-xl border border-amber-400/40 bg-amber-500/15 px-3 py-1.5 text-xs font-bold text-amber-300 hover:bg-amber-500 hover:text-zinc-950 transition">
@@ -212,7 +212,7 @@
 
       <div class="rounded-2xl border border-amber-400/30 bg-gradient-to-br from-[#23150c] via-[#151320] to-[#0f1d28] p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <p class="text-xs sm:text-sm text-zinc-200 max-w-xl leading-relaxed">
-          Klik tombol <strong class="text-amber-300">Coret Diskon</strong> pada item promo untuk melihat perbandingan harga normal dan harga diskon, lalu langsung checkout lewat QRIS.
+          Nikmati potongan harga spesial akhir tahun 2026 untuk item pilihan dan pembayaran instan lewat QRIS.
         </p>
         <div>
           <p class="text-[10px] font-bold uppercase tracking-widest text-amber-300 mb-1.5">Sisa Waktu Menuju 2027</p>
@@ -315,14 +315,9 @@
         </div>
 
         <div class="rounded-2xl border border-brand-border bg-brand-card/60 p-3 sm:p-4">
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <div class="flex items-center gap-2">
-              <span class="flex h-5 w-5 items-center justify-center rounded-full bg-violet-600 text-[11px] font-bold text-white">2</span>
-              <h4 class="text-xs sm:text-sm font-bold text-white">Pilih Nominal</h4>
-            </div>
-            <button type="button" onclick="toggleAllStrike()" class="rounded-lg border border-amber-400/40 bg-amber-500/15 px-2.5 py-1 text-[10px] font-bold text-amber-300 hover:bg-amber-500 hover:text-zinc-950 transition">
-              Coret Diskon
-            </button>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="flex h-5 w-5 items-center justify-center rounded-full bg-violet-600 text-[11px] font-bold text-white">2</span>
+            <h4 class="text-xs sm:text-sm font-bold text-white">Pilih Nominal</h4>
           </div>
           <div id="nominalGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
         </div>
@@ -419,7 +414,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import {
-      getFirestore, collection, doc, getDocs, setDoc, addDoc, getDoc, onSnapshot
+      getFirestore, collection, doc, getDocs, setDoc, getDoc, onSnapshot
     } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -521,19 +516,11 @@
     let searchQuery = '';
     let selectedGame = null;
     let selectedItemIndex = 0;
-    let strikeOverrides = {}; // { "gameId-itemIdx": boolean }
 
     const formatRp = (num) => 'Rp ' + Number(num || 0).toLocaleString('id-ID');
 
-    const getEffectivePrice = (item, gameId, idx) => {
-      const key = `${gameId}-${idx}`;
-      const isStruck = strikeOverrides[key] !== undefined ? strikeOverrides[key] : Boolean(item.discountActive);
-      return isStruck ? Number(item.promoPrice) : Number(item.normalPrice);
-    };
-
-    const isItemStruck = (item, gameId, idx) => {
-      const key = `${gameId}-${idx}`;
-      return strikeOverrides[key] !== undefined ? strikeOverrides[key] : Boolean(item.discountActive);
+    const getEffectivePrice = (item) => {
+      return item.discountActive ? Number(item.promoPrice) : Number(item.normalPrice);
     };
 
     window.switchPage = function(pageName) {
@@ -632,22 +619,14 @@
       }
 
       promoGrid.innerHTML = promoList.map(({ game, item, idx }) => {
-        const struck = isItemStruck(item, game.id, idx);
-        const activePrice = getEffectivePrice(item, game.id, idx);
         return `
           <div class="rounded-2xl border border-brand-border bg-brand-card p-4 flex flex-col justify-between gap-3">
             <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] font-bold uppercase text-amber-300">${game.name}</span>
-                <button type="button" onclick="togglePromoCardStrike('${game.id}', ${idx})"
-                  class="rounded-lg border border-amber-400/40 bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-200 hover:bg-amber-500 hover:text-zinc-950 transition">
-                  ${struck ? 'Batal Coret' : 'Coret Diskon'}
-                </button>
-              </div>
-              <h2 class="text-sm font-bold text-white mt-1.5">${item.name}</h2>
+              <span class="text-[10px] font-bold uppercase text-amber-300">${game.name}</span>
+              <h2 class="text-sm font-bold text-white mt-1">${item.name}</h2>
               <div class="mt-2 flex items-baseline gap-2">
-                ${struck ? `<span class="text-xs line-through text-zinc-500">${formatRp(item.normalPrice)}</span>` : ''}
-                <span class="text-sm font-extrabold text-cyan-400">${formatRp(activePrice)}</span>
+                <span class="text-xs line-through text-zinc-500">${formatRp(item.normalPrice)}</span>
+                <span class="text-sm font-extrabold text-cyan-400">${formatRp(item.promoPrice)}</span>
               </div>
             </div>
             <button type="button" onclick="openCheckoutModal('${game.id}', ${idx})"
@@ -658,25 +637,6 @@
         `;
       }).join('');
     }
-
-    window.togglePromoCardStrike = function(gameId, idx) {
-      const key = `${gameId}-${idx}`;
-      const game = games.find(g => g.id === gameId);
-      const current = isItemStruck(game.items[idx], gameId, idx);
-      strikeOverrides[key] = !current;
-      renderPromoItems();
-    };
-
-    window.toggleAllStrike = function() {
-      if (!selectedGame) return;
-      selectedGame.items.forEach((item, idx) => {
-        const key = `${selectedGame.id}-${idx}`;
-        const current = isItemStruck(item, selectedGame.id, idx);
-        strikeOverrides[key] = !current;
-      });
-      renderNominals();
-      updateSummary();
-    };
 
     document.querySelectorAll('.cat-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -737,15 +697,14 @@
     function renderNominals() {
       document.getElementById('nominalGrid').innerHTML = selectedGame.items.map((item, idx) => {
         const active = idx === selectedItemIndex;
-        const struck = isItemStruck(item, selectedGame.id, idx);
-        const price = getEffectivePrice(item, selectedGame.id, idx);
+        const price = getEffectivePrice(item);
         return `
           <button type="button" onclick="selectNominal(${idx})"
             class="text-left rounded-xl border p-2.5 transition ${active ? 'border-cyan-400 bg-cyan-500/15' : 'border-brand-border bg-brand-dark hover:border-zinc-600'}">
-            ${struck ? `<span class="inline-block mb-1 rounded-full bg-amber-500/20 border border-amber-400/30 px-2 py-0.5 text-[9px] font-bold text-amber-300">Diskon</span>` : ''}
+            ${item.discountActive ? `<span class="inline-block mb-1 rounded-full bg-amber-500/20 border border-amber-400/30 px-2 py-0.5 text-[9px] font-bold text-amber-300">Diskon</span>` : ''}
             <p class="text-xs font-bold text-white leading-tight">${item.name}</p>
             <div class="mt-0.5 flex items-baseline gap-1.5 flex-wrap">
-              ${struck ? `<span class="text-[10px] line-through text-zinc-500">${formatRp(item.normalPrice)}</span>` : ''}
+              ${item.discountActive ? `<span class="text-[10px] line-through text-zinc-500">${formatRp(item.normalPrice)}</span>` : ''}
               <span class="text-[11px] sm:text-xs font-semibold text-cyan-400">${formatRp(price)}</span>
             </div>
           </button>
@@ -761,7 +720,7 @@
 
     function updateSummary() {
       const item = selectedGame.items[selectedItemIndex];
-      const total = getEffectivePrice(item, selectedGame.id, selectedItemIndex);
+      const total = getEffectivePrice(item);
       document.getElementById('summaryItemName').textContent = item.name;
       document.getElementById('summaryTotalPrice').textContent = formatRp(total);
     }
@@ -779,7 +738,7 @@
       }
 
       const item = selectedGame.items[selectedItemIndex];
-      const total = getEffectivePrice(item, selectedGame.id, selectedItemIndex);
+      const total = getEffectivePrice(item);
       const invoice = `INV-2026${Math.floor(100000 + Math.random() * 900000)}`;
       const target = selectedGame.needsServer ? `${userId} (${serverId})` : userId;
 
