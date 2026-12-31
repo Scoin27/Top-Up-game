@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — LevelUp Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              dark: '#09090b',
+              card: '#13131a',
+              border: '#232334',
+              purple: '#7c3aed',
+              cyan: '#06b6d4',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body { overflow-x: hidden; max-width: 100vw; }
+    body { background-color: #09090b; color: #f4f4f5; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden max-w-sm rounded-xl border border-cyan-500/40 bg-[#151520] px-4 py-3 text-xs sm:text-sm text-white shadow-xl">
+    <span id="toast-message"></span>
+  </div>
+
+  <header class="sticky top-0 z-40 border-b border-brand-border bg-brand-dark/95 backdrop-blur-xl">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-15 sm:h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="rounded-xl bg-amber-500/20 border border-amber-400/40 px-2.5 py-1 text-xs font-extrabold text-amber-300 shrink-0">ADMIN</span>
+        <h1 class="text-sm sm:text-lg font-extrabold text-white truncate">Kelola Nominal &amp; Diskon Promo</h1>
+      </div>
+      <a href="index.html" class="shrink-0 rounded-xl border border-brand-border bg-brand-card px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-zinc-200 hover:text-cyan-400 transition">
+        ← ke Toko
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-5">
+    <!-- Pilih Game -->
+    <div class="rounded-2xl border border-brand-border bg-brand-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <label for="gameSelect" class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1">Pilih Game</label>
+        <select id="gameSelect" class="w-full sm:w-64 rounded-xl border border-brand-border bg-brand-dark px-3.5 py-2 text-sm text-white focus:border-cyan-500 focus:outline-none">
+          <option value="mlbb">Mobile Legends</option>
+          <option value="freefire">Free Fire</option>
+          <option value="pubgm">PUBG Mobile</option>
+          <option value="roblox">Roblox</option>
+        </select>
+      </div>
+      <button type="button" onclick="saveAllChanges()" class="rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 px-5 py-2.5 text-xs sm:text-sm font-bold text-white hover:opacity-95 transition">
+        Simpan Semua ke Firestore
+      </button>
+    </div>
+
+    <!-- Form Tambah Nominal / Jumlah Diamond Baru -->
+    <form id="addItemForm" class="rounded-2xl border border-brand-border bg-brand-card p-4 sm:p-5 space-y-3">
+      <h2 class="text-sm sm:text-base font-bold text-white">Tambah Nominal / Jumlah Diamond</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Jumlah / Nama Item</label>
+          <input id="newItemName" type="text" required placeholder="Contoh: 1000 Diamonds"
+            class="w-full rounded-xl border border-brand-border bg-brand-dark px-3 py-2 text-sm text-white focus:border-cyan-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Harga Normal (Rp)</label>
+          <input id="newNormalPrice" type="number" required min="100" placeholder="220000"
+            class="w-full rounded-xl border border-brand-border bg-brand-dark px-3 py-2 text-sm text-white focus:border-cyan-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Harga Diskon Promo (Rp)</label>
+          <input id="newPromoPrice" type="number" required min="100" placeholder="195000"
+            class="w-full rounded-xl border border-brand-border bg-brand-dark px-3 py-2 text-sm text-white focus:border-cyan-500 focus:outline-none" />
+        </div>
+        <div class="flex items-end">
+          <label class="flex items-center gap-2 rounded-xl border border-brand-border bg-brand-dark px-3.5 py-2 text-xs font-semibold text-amber-300 w-full cursor-pointer">
+            <input id="newDiscountActive" type="checkbox" checked class="accent-amber-400 w-4 h-4" />
+            Aktifkan Diskon (Coret)
+          </label>
+        </div>
+      </div>
+      <button type="submit" class="rounded-xl bg-amber-500 px-4 py-2 text-xs sm:text-sm font-bold text-zinc-950 hover:bg-amber-400 transition">
+        + Tambah Item
+      </button>
+    </form>
+
+    <!-- Daftar Item & Pengaturan Diskon -->
+    <div class="rounded-2xl border border-brand-border bg-brand-card p-4 sm:p-5 space-y-3">
+      <h2 class="text-sm sm:text-base font-bold text-white">Daftar Nominal &amp; Pilihan Diskon</h2>
+      <div id="itemsAdminList" class="space-y-3"></div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAehb26pn72UBrNNasAVci30fp7D3ZEKnk",
+      authDomain: "scam-top.firebaseapp.com",
+      projectId: "scam-top",
+      storageBucket: "scam-top.firebasestorage.app",
+      messagingSenderId: "1092010531309",
+      appId: "1:1092010531309:web:bffb7794db9276f8446fe4"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const fallbackGames = {
+      mlbb: {
+        id: 'mlbb', name: 'Mobile Legends', publisher: 'Moonton', category: 'mobile', badge: 'Promo 2026',
+        image: 'ml.jpg', abbr: 'ML', gradient: 'from-violet-600 via-indigo-600 to-cyan-500',
+        needsServer: true, serverLabel: 'Zone ID', userPlaceholder: '123456789', serverPlaceholder: '1234',
+        items: [
+          { name: '86 Diamonds', normalPrice: 24000, promoPrice: 20000, discountActive: true },
+          { name: '172 Diamonds', normalPrice: 46000, promoPrice: 39000, discountActive: true }
+        ]
+      },
+      freefire: {
+        id: 'freefire', name: 'Free Fire', publisher: 'Garena', category: 'mobile', badge: 'Promo 2026',
+        image: 'free-fire.jpg', abbr: 'FF', gradient: 'from-amber-500 via-orange-600 to-rose-600',
+        needsServer: false, userPlaceholder: '1029384756',
+        items: [
+          { name: '70 Diamonds', normalPrice: 12000, promoPrice: 10000, discountActive: true },
+          { name: '140 Diamonds', normalPrice: 24000, promoPrice: 20000, discountActive: true }
+        ]
+      },
+      pubgm: {
+        id: 'pubgm', name: 'PUBG Mobile', publisher: 'Tencent Games', category: 'mobile', badge: 'Diskon',
+        image: 'pubg.jpg', abbr: 'PUBG', gradient: 'from-yellow-500 via-amber-600 to-zinc-700',
+        needsServer: false, userPlaceholder: '5123456789',
+        items: [
+          { name: '60 UC', normalPrice: 18000, promoPrice: 15000, discountActive: true },
+          { name: '325 UC', normalPrice: 85000, promoPrice: 75000, discountActive: true }
+        ]
+      },
+      roblox: {
+        id: 'roblox', name: 'Roblox', publisher: 'Roblox Corp.', category: 'voucher', badge: 'Voucher',
+        image: 'roblox.jpg', abbr: 'RBX', gradient: 'from-zinc-700 via-slate-700 to-cyan-700',
+        needsServer: false, userLabel: 'Username Roblox', userPlaceholder: 'UsernameKamu',
+        items: [
+          { name: 'Voucher Rp 50.000', normalPrice: 53000, promoPrice: 50000, discountActive: true },
+          { name: 'Voucher Rp 100.000', normalPrice: 105000, promoPrice: 98000, discountActive: true }
+        ]
+      }
+    };
+
+    let currentGameId = 'mlbb';
+    let currentGameDoc = structuredClone(fallbackGames.mlbb);
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    async function loadGame(gameId) {
+      currentGameId = gameId;
+      try {
+        const snap = await getDoc(doc(db, 'games', gameId));
+        currentGameDoc = snap.exists() ? { id: gameId, ...snap.data() } : structuredClone(fallbackGames[gameId]);
+      } catch (err) {
+        currentGameDoc = structuredClone(fallbackGames[gameId]);
+      }
+      currentGameDoc.items = currentGameDoc.items || [];
+      renderAdminItems();
+    }
+
+    function renderAdminItems() {
+      const listEl = document.getElementById('itemsAdminList');
+      if (currentGameDoc.items.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-zinc-400">Belum ada nominal untuk game ini.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = currentGameDoc.items.map((item, idx) => `
+        <div class="rounded-xl border border-brand-border bg-brand-dark/90 p-3.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 items-center">
+          <div class="lg:col-span-2">
+            <label class="block text-[10px] text-zinc-400 mb-0.5">Jumlah / Nama Item</label>
+            <input type="text" value="${item.name}" onchange="updateItemField(${idx}, 'name', this.value)"
+              class="w-full rounded-lg border border-brand-border bg-brand-card px-2.5 py-1.5 text-xs sm:text-sm text-white focus:border-cyan-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[10px] text-zinc-400 mb-0.5">Harga Normal</label>
+            <input type="number" value="${item.normalPrice}" onchange="updateItemField(${idx}, 'normalPrice', Number(this.value))"
+              class="w-full rounded-lg border border-brand-border bg-brand-card px-2.5 py-1.5 text-xs sm:text-sm text-white focus:border-cyan-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[10px] text-zinc-400 mb-0.5">Harga Diskon</label>
+            <input type="number" value="${item.promoPrice}" onchange="updateItemField(${idx}, 'promoPrice', Number(this.value))"
+              class="w-full rounded-lg border border-brand-border bg-brand-card px-2.5 py-1.5 text-xs sm:text-sm text-cyan-300 focus:border-cyan-500 focus:outline-none" />
+          </div>
+          <div class="flex items-center">
+            <label class="flex items-center gap-2 text-xs font-semibold text-amber-300 cursor-pointer">
+              <input type="checkbox" ${item.discountActive ? 'checked' : ''} onchange="updateItemField(${idx}, 'discountActive', this.checked)" class="accent-amber-400 w-4 h-4" />
+              Diskon Aktif
+            </label>
+          </div>
+          <div class="flex justify-end">
+            <button type="button" onclick="deleteItem(${idx})" class="rounded-lg border border-rose-500/40 bg-rose-500/15 px-3 py-1.5 text-xs font-semibold text-rose-300 hover:bg-rose-500 hover:text-white transition">
+              Hapus
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.updateItemField = function(idx, field, value) {
+      currentGameDoc.items[idx][field] = value;
+    };
+
+    window.deleteItem = function(idx) {
+      currentGameDoc.items.splice(idx, 1);
+      renderAdminItems();
+    };
+
+    document.getElementById('addItemForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('newItemName').value.trim();
+      const normalPrice = Number(document.getElementById('newNormalPrice').value);
+      const promoPrice = Number(document.getElementById('newPromoPrice').value);
+      const discountActive = document.getElementById('newDiscountActive').checked;
+
+      if (!name || !normalPrice || !promoPrice) return;
+
+      currentGameDoc.items.push({ name, normalPrice, promoPrice, discountActive });
+      renderAdminItems();
+      e.target.reset();
+      document.getElementById('newDiscountActive').checked = true;
+      showToast('Item ditambahkan. Klik "Simpan Semua ke Firestore" untuk menyimpan.');
+    });
+
+    window.saveAllChanges = async function() {
+      try {
+        await setDoc(doc(db, 'games', currentGameId), currentGameDoc);
+        showToast(`Perubahan ${currentGameDoc.name} tersimpan ke Firestore.`);
+      } catch (err) {
+        console.error(err);
+        showToast('Gagal menyimpan ke Firestore. Periksa konfigurasi/rules.');
+      }
+    };
+
+    document.getElementById('gameSelect').addEventListener('change', (e) => {
+      loadGame(e.target.value);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadGame('mlbb');
+    });
+  </script>
+</body>
+</html>
